@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Docker apps by mottipython. bookworm-arr downloads the Audible books you bought, with your own sign-in, and converts them to M4B or MP3 for Audiobookshelf. Ask in the app's support thread on the Unraid forum, or open an issue on its GitHub page.</Profile>
+  <Icon>https://raw.githubusercontent.com/mottipython/unraid-templates/main/icons/bookworm-arr.png</Icon>
+  <WebPage>https://github.com/mottipython/unraid-templates</WebPage>
+  <Forum>https://forums.unraid.net/topic/201549-support-mottipython-bookworm-arr/</Forum>
+</CommunityApplications>
