@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/mottipython/bookworm-arr/issues</Support>
+  <Support>https://forums.unraid.net/topic/201549-support-mottipython-bookworm-arr/</Support>
   <Project>https://github.com/mottipython/bookworm-arr</Project>
   <Overview>Bookworm downloads the Audible books you bought, with your own Audible sign-in, and converts them to plain M4B or MP3 with covers, chapters and series details, ready for Audiobookshelf, Jellyfin or Plex. A web app with a shelf of every book on your accounts, a watcher that frees new books on its own, a player in the browser, and an API for scripts. Open the web page right after the first start and pick a password: there is no default one. Only for books you own, for your own listening. Not affiliated with Audible or Amazon.</Overview>
   <Changes>See https://github.com/mottipython/bookworm-arr/releases</Changes>
