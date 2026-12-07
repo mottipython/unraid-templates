@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>bookworm-arr</Name>
+  <Repository>ghcr.io/mottipython/bookworm-arr:latest</Repository>
+  <Registry>https://github.com/mottipython/bookworm-arr/pkgs/container/bookworm-arr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/mottipython/bookworm-arr/issues</Support>
+  <Project>https://github.com/mottipython/bookworm-arr</Project>
+  <Overview>Bookworm downloads the Audible books you bought, with your own Audible sign-in, and converts them to plain M4B or MP3 with covers, chapters and series details, ready for Audiobookshelf, Jellyfin or Plex. A web app with a shelf of every book on your accounts, a watcher that frees new books on its own, a player in the browser, and an API for scripts. Open the web page right after the first start and pick a password: there is no default one. Only for books you own, for your own listening. Not affiliated with Audible or Amazon.</Overview>
+  <Changes>See https://github.com/mottipython/bookworm-arr/releases</Changes>
+  <Category>MediaApp:Books Downloaders:</Category>
+  <WebUI>http://[IP]:[PORT:8484]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/mottipython/unraid-templates/main/bookworm-arr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/mottipython/unraid-templates/main/icons/bookworm-arr.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>An Audible account with books you bought. Set a password on the web page right after the first start.</Requires>
+  <Config Name="Web UI port" Target="8484" Default="8484" Mode="tcp" Description="Port for the web page." Type="Port" Display="always" Required="true" Mask="false">8484</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/bookworm" Mode="rw" Description="Settings, the password hash and the Audible sign-in." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/bookworm</Config>
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Where the locked .aax and .aaxc downloads go, such as /mnt/user/downloads/audible." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Audiobooks" Target="/audiobooks" Default="" Mode="rw" Description="Where freed books go. Point Audiobookshelf at the same folder." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the app runs as. It owns /config and must be able to write Downloads and Audiobooks." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the app runs as." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="TZ" Target="TZ" Default="Etc/UTC" Mode="" Description="Time zone for the log and the watcher." Type="Variable" Display="advanced" Required="false" Mask="false">Etc/UTC</Config>
+  <Config Name="Secure cookies" Target="BOOKWORM_SECURE_COOKIES" Default="0" Mode="" Description="Set to 1 when a reverse proxy serves the page over https." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Base URL" Target="BOOKWORM_BASE_URL" Default="" Mode="" Description="Path prefix behind a reverse proxy, such as /bookworm. Empty at the root." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted proxies" Target="BOOKWORM_TRUSTED_PROXIES" Default="" Mode="" Description="Comma-separated addresses or CIDR ranges of your reverse proxies. Empty ignores X-Forwarded-For." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Second copy" Target="/copies" Default="" Mode="rw" Description="Optional: a Syncthing, Nextcloud or e-reader folder that gets a copy of each freed book." Type="Path" Display="advanced" Required="false" Mask="false"/>
+</Container>
