@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>bookorbit-kindle-fix</Name>
+  <Repository>ghcr.io/mottipython/bookorbit-kindle-fix:latest</Repository>
+  <Registry>https://github.com/mottipython/bookorbit-kindle-fix/pkgs/container/bookorbit-kindle-fix</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/mottipython/bookorbit-kindle-fix/issues</Support>
+  <Project>https://github.com/mottipython/bookorbit-kindle-fix</Project>
+  <Overview>Keeps every EPUB in your BookOrbit library ready for Amazon's Send to Kindle, so books emailed from BookOrbit to a Kindle are not rejected or garbled. Every few minutes it asks BookOrbit's API for the library's EPUBs and repairs the ones Amazon chokes on: invalid language codes, missing encoding declarations, dead table-of-contents links and missing images. It starts in dry-run mode and only lists what it would fix; set Dry run to false to let it fix them. Make an API key in BookOrbit under Settings, API Keys. Not affiliated with BookOrbit or Amazon.</Overview>
+  <Changes>See https://github.com/mottipython/bookorbit-kindle-fix/releases</Changes>
+  <Category>MediaApp:Books Tools:</Category>
+  <ExtraSearchTerms>bookorbit kindle epub send-to-kindle ebook</ExtraSearchTerms>
+  <ReadMe>https://raw.githubusercontent.com/mottipython/bookorbit-kindle-fix/main/README.md</ReadMe>
+  <License>MIT</License>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/mottipython/unraid-templates/main/templates/bookorbit-kindle-fix.xml</TemplateURL>
+  <Icon/>
+  <ExtraParams>--user 0:0 --read-only --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --security-opt no-new-privileges</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>BookOrbit, and an API key made in BookOrbit under Settings, API Keys. Map your library to /books, the same path BookOrbit's own container uses.</Requires>
+  <Config Name="BookOrbit URL" Target="BOOKORBIT_URL" Default="http://[IP]:6070" Mode="" Description="Address of your BookOrbit server, such as http://192.168.1.10:6070." Type="Variable" Display="always" Required="true" Mask="false">http://192.168.1.10:6070</Config>
+  <Config Name="API key" Target="BOOKORBIT_API_KEY" Default="" Mode="" Description="Made in BookOrbit under Settings, API Keys." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Library" Target="/books" Default="" Mode="rw" Description="Your book library: the same folder BookOrbit has at /books." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Dry run" Target="DRY_RUN" Default="true" Mode="" Description="true only lists what would be fixed (see the log). Set to false to fix." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="State" Target="/state" Default="/mnt/user/appdata/bookorbit-kindle-fix" Mode="rw" Description="Which files were already checked." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/bookorbit-kindle-fix</Config>
+  <Config Name="Interval" Target="INTERVAL" Default="300" Mode="" Description="Seconds between sweeps." Type="Variable" Display="advanced" Required="false" Mask="false">300</Config>
+  <Config Name="Default language" Target="DEFAULT_LANGUAGE" Default="en" Mode="" Description="Language code used when a book's language can't be worked out." Type="Variable" Display="advanced" Required="false" Mask="false">en</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User that owns the library files." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group of the library files." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+</Container>
